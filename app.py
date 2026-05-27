@@ -6,6 +6,15 @@ import plotly.graph_objects as go
 # Configure an ultra-wide, immersive dark-themed dashboard container
 st.set_page_config(page_title="AlphaQuant Elite Terminal", layout="wide", initial_sidebar_state="expanded")
 
+# Clean, modern custom style implementation using correct Streamlit parameters
+st.markdown("""
+    <style>
+    .stTable {
+        background-color: #1c2030;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
 st.title("🦅 AlphaQuant Intelligence Terminal")
 st.caption("Institutional Grade Quantitative Analytics • Corporate Fundamental Matrix Engine")
 
@@ -54,12 +63,10 @@ if ticker_symbol:
         with m_col2:
             st.metric("Market Capitalization", f"{currency_symbol}{info.get('marketCap', 0):,}" if info.get('marketCap') else "N/A")
         with m_col3:
-            # Safely fetch institutional target price consensus
             target_mean = info.get('targetMeanPrice', 'N/A')
             target_display = f"{currency_symbol}{target_mean:,.2f}" if isinstance(target_mean, (int, float)) else "N/A"
             st.metric("Consensus Target Estimate", target_display)
         with m_col4:
-            # Dividend profiling metrics vector
             div_rate = info.get('dividendYield', 0)
             div_display = f"{div_rate * 100:.2f}%" if div_rate else "0.00%"
             st.metric("Trailing Dividend Yield", div_display)
@@ -103,12 +110,9 @@ if ticker_symbol:
             rsi_14 = 100 - (100 / (1 + rs)) if loss != 0 else 100
             
             latest = current_price
-            d_ago = close_prices.iloc[-2] if len(close_prices) >= 2 else latest
             w_ago = close_prices.iloc[-5] if len(close_prices) >= 5 else latest
-            m_ago = close_prices.iloc[-21] if len(close_prices) >= 21 else latest
             y_ago = close_prices.iloc[0]
 
-            # Structural configuration definitions for different investing durations
             horizons = {
                 "⚡ Short-Term Play (1D to 1W)": {
                     "return": (latest - w_ago) / w_ago if w_ago else 0,
@@ -128,7 +132,6 @@ if ticker_symbol:
                     ret_val = meta["return"]
                     moving_avg = meta["ma"]
                     
-                    # Commercially clear strategy engine assignment logic
                     if current_price > moving_avg and rsi_14 < 68:
                         strategy_label = "✅ BULLISH MOMENTUM ACCUMULATION"
                         action_insight = "Asset shows strong momentum with healthy room for upside."
@@ -145,7 +148,6 @@ if ticker_symbol:
                         strategy_label = "🔄 NEUTRAL CHOPPY ZONE"
                         action_insight = "Consolidating without clear directional bias."
 
-                    # Using Streamlit's native premium container box to completely replace old custom CSS rules
                     with st.container(border=True):
                         st.markdown(f"### {title}")
                         st.metric("Calculated Return Profile", f"{ret_val*100:+.2f}%")
@@ -218,10 +220,11 @@ if ticker_symbol:
             close=df_math['Close'],
             name="Candlestick"
         )])
-        chart_figure.update_layout(xaxis_rangeslider_visible=False, template="plotly_dark", margin=dict(l=10, r=10, t=10, b=10))
-        st.plotly_chart(chart_figure, use_container_width=True)
         
-        # Safe Institutional Disclaimer for commercial readiness
+        # Fixed modern dimension handling parameter to avoid layout compilation errors
+        chart_figure.update_layout(xaxis_rangeslider_visible=False, template="plotly_dark", margin=dict(l=10, r=10, t=10, b=10))
+        st.plotly_chart(chart_figure, width="stretch")
+        
         st.markdown("""
         ---
         ⚠️ **Regulatory Compliance Notice & Disclaimer:** All information rendered on this platform is structured automatically from public API registries and is intended solely for educational, informational, and software testing analytics. This system does not generate personalized investment advisory commands, nor does it constitute an official solicitation to buy or sell securities.
@@ -229,6 +232,7 @@ if ticker_symbol:
 
     except Exception as e:
         st.error(f"Platform core engine failed to process structural analytics. Trace: {e}")
+
 
 
 
